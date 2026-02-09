@@ -1,0 +1,102 @@
+{
+  "kind": "build_request",
+  "title": "Fix audio playback when pressing Play (OFFSCRIPT’26 microsite)",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-20",
+      "text": "Fix the audio controls so that pressing the “Play” button results in audible sound (not silently playing while muted). Specifically, ensure that a user-initiated Play action either (a) automatically un-mutes audio if currently muted, or (b) clearly indicates that sound is muted and requires unmuting, so the user cannot end up in a “playing but no sound” state.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "there is no music coming on play"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On Intro and Landing pages, clicking “Play” produces audible sound in a normal browser environment when device/system volume is not muted.",
+        "If the audio is muted, the UI prevents a confusing state where Play shows as active but there is no sound (either auto-unmute on Play or show an explicit muted message/indicator tied to the Play action).",
+        "The Play/Pause label accurately reflects actual playback state (do not mark as playing if playback fails)."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Harden the `useAudio` hook to handle browser playback restrictions and errors: track and expose playback errors (e.g., autoplay/user-gesture restrictions or missing audio file) and only set `isPlaying=true` when `audio.play()` resolves successfully; if playback fails, keep `isPlaying=false` and surface an English user-facing hint (e.g., “Sound is blocked by your browser. Tap again or unmute.”).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "there is no music coming on play"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If `audio.play()` rejects, the UI shows a short English error/hint and `isPlaying` remains false.",
+        "If `audio.play()` succeeds, `isPlaying` becomes true and Pause stops audio immediately.",
+        "Switching routes does not leave audio in a stuck state (no phantom ‘playing’ indicators without sound)."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Verify and standardize audio asset availability/paths for all sound effects used by the microsite (`/assets/jungle-ambience.mp3`, `/assets/music-swell.mp3`, `/assets/footsteps.mp3`, `/assets/tiger-roar.mp3`). If any file is missing or not served, add it to the correct public assets location and ensure the frontend references valid paths.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "there is no music coming on play"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All referenced audio URLs return successfully (no 404) in the deployed site.",
+        "Intro and Landing ambience sources load and can be played via the AudioControls.",
+        "Vibe page scroll/section SFX sources load (even if playback is blocked until user interaction, they must not 404)."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Add a single, consistent “sound enabled” gating behavior across all non-control SFX hooks (e.g., scroll SFX and intersection SFX) so they never attempt playback until the user has explicitly enabled sound at least once in the session; keep respecting `prefers-reduced-motion` behavior already in place.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "there is no music coming on play"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Before the user enables sound via AudioControls, scroll/intersection sounds do not attempt to play (no repeated blocked-play attempts).",
+        "After the user enables sound, scroll/intersection sounds can play (subject to browser policies) and still respect reduced-motion preferences.",
+        "No page generates console spam from repeated rejected `play()` calls during normal navigation/scrolling."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (Shadcn UI components are read-only).",
+    "Keep the app as a client-side React microsite; do not add new backend dependencies for audio."
+  ],
+  "nonGoals": [
+    "Creating new music tracks or changing the event’s creative audio direction.",
+    "Adding third-party audio hosting/streaming integrations.",
+    "Implementing background audio autoplay without user interaction (must respect browser autoplay restrictions)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

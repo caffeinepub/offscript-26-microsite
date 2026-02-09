@@ -1,0 +1,30 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T20:10:07.118Z",
+  "summary": "Implemented audio playback hardening and sound-enabled gating via a new `useSoundEnabled` hook, updated `useAudio` to auto-unmute on user Play and surface playback errors, and gated scroll/intersection SFX behind a session-level “sound enabled” flag. No evidence in the diff of standardizing or adding the required audio assets/paths in public assets.",
+  "missing_requirements": [
+    {
+      "id": "REQ-22",
+      "requirement": "Verify and standardize audio asset availability/paths for all sound effects used by the microsite (/assets/jungle-ambience.mp3, /assets/music-swell.mp3, /assets/footsteps.mp3, /assets/tiger-roar.mp3). If any file is missing or not served, add it to the correct public assets location and ensure the frontend references valid paths.",
+      "reason": "The diff shows no additions/changes to public asset files or any updates to the referenced audio URLs/paths. Only hook/component logic changes are shown, so asset existence/path standardization cannot be confirmed.",
+      "evidence": [
+        "frontend/src/hooks/useAudio.ts",
+        "frontend/src/hooks/useIntersectionSfx.ts",
+        "frontend/src/hooks/useScrollSfx.ts",
+        "frontend/src/components/offscript/AudioControls.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.72,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/offscript/AudioControls.tsx",
+    "frontend/src/hooks/useAudio.ts",
+    "frontend/src/hooks/useIntersectionSfx.ts",
+    "frontend/src/hooks/useScrollSfx.ts",
+    "frontend/src/hooks/useSoundEnabled.ts",
+    "project_state.json"
+  ]
+}

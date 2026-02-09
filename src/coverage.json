@@ -1,0 +1,94 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T20:10:07.122Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-20",
+        "summary": "Fix the audio controls so that pressing the “Play” button results in audible sound (not silently playing while muted). Specifically, ensure that a user-initiated Play action either (a) automatically un-mutes audio if currently muted, or (b) clearly indicates that sound is muted and requires unmuting, so the user cannot end up in a “playing but no sound” state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx",
+          "frontend/src/pages/IntroPage.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Harden the `useAudio` hook to handle browser playback restrictions and errors: track and expose playback errors (e.g., autoplay/user-gesture restrictions or missing audio file) and only set `isPlaying=true` when `audio.play()` resolves successfully; if playback fails, keep `isPlaying=false` and surface an English user-facing hint (e.g., “Sound is blocked by your browser. Tap again or unmute.”).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Verify and standardize audio asset availability/paths for all sound effects used by the microsite (`/assets/jungle-ambience.mp3`, `/assets/music-swell.mp3`, `/assets/footsteps.mp3`, `/assets/tiger-roar.mp3`). If any file is missing or not served, add it to the correct public assets location and ensure the frontend references valid paths.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/public/assets/jungle-ambience.mp3",
+          "frontend/public/assets/music-swell.mp3",
+          "frontend/public/assets/footsteps.mp3",
+          "frontend/public/assets/tiger-roar.mp3",
+          "frontend/src/pages/IntroPage.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/LeaderboardPage.tsx",
+          "frontend/src/pages/VibePage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Add a single, consistent “sound enabled” gating behavior across all non-control SFX hooks (e.g., scroll SFX and intersection SFX) so they never attempt playback until the user has explicitly enabled sound at least once in the session; keep respecting `prefers-reduced-motion` behavior already in place.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useSoundEnabled.ts",
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx",
+          "frontend/src/hooks/useScrollSfx.ts",
+          "frontend/src/hooks/useIntersectionSfx.ts",
+          "frontend/src/pages/VibePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSoundEnabled.ts",
+          "frontend/src/hooks/useAudio.ts",
+          "frontend/src/components/offscript/AudioControls.tsx",
+          "frontend/src/hooks/useScrollSfx.ts",
+          "frontend/src/hooks/useIntersectionSfx.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/offscript/AudioControls.tsx",
+    "frontend/src/hooks/useAudio.ts",
+    "frontend/src/hooks/useIntersectionSfx.ts",
+    "frontend/src/hooks/useScrollSfx.ts",
+    "frontend/src/hooks/useSoundEnabled.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

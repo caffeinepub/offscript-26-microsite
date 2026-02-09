@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build the OFFSCRIPT’26 event microsite with a black/charcoal + electric yellow design system, including an animated intro, a landing page, multiple content pages (Vibe, Stay, Master Itinerary timeline, What to Pack checklist, Live Gallery, Live Leaderboard) and interactive/animated elements (scroll animations, audio cues, voting/polls, and optional integrations).",
+  "architectural_notes": [
+    "Shift scope from single-page marketing site to a multi-page event microsite for OFFSCRIPT’26 with distinct pages and interactive elements.",
+    "Plan for optional audio playback on scroll/section entry (must handle browser autoplay restrictions via user interaction).",
+    "Gallery uploads may require third-party integration (Google Drive/Typeform) and a backend or embedding approach for ‘real-time’ updates.",
+    "Leaderboard ‘auto-updating’ and voting/polls imply a data source/backend or a mock/demo mode if no backend is in scope.",
+    "Custom domain support will require DNS configuration and Internet Computer domain mapping (boundary node/asset canister configuration) to serve the site under the custom hostname."
+  ],
+  "known_issues": [
+    "User reports the provided public URL shows 'This site can’t be reached' when attempting to access the deployed microsite.",
+    "Audio/music is not playing when the user presses play (no sound output)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-single-page-marketing-website-that-closely-matches-the-structure-and-visual-layout-of-the-referenced-canva-preview-site-https-preview-canva-site-a3011d98-5d29-4f20-9e42-7a6e8da92805-one-source-co-in-offscript26-including-a-top-navigation-multiple-stacked-content-sections-and-a-footer",
+      "title": "Create a responsive, single-page marketing website that closely matches the structure and visual layout of the referenced Canva preview site (https://preview.canva.site/a3011d98-5d29-4f20-9e42-7a6e8da92805/one-source.co.in/offscript26), including a top navigation, multiple stacked content sections, and a footer.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-core-marketing-sections-commonly-present-in-the-reference-page-using-english-placeholder-copy-that-can-be-easily-edited-hero-headline-subheadline-primary-cta-about-value-proposition-services-what-we-do-key-features-benefits-social-proof-testimonials-or-logos-faq-and-contact-cta-section",
+      "title": "Implement the core marketing sections commonly present in the reference page, using English placeholder copy that can be easily edited: Hero (headline, subheadline, primary CTA), About/Value Proposition, Services/What we do, Key features/benefits, Social proof (testimonials or logos), FAQ, and Contact/CTA section.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-for-the-entire-site-colors-typography-spacing-and-component-styling-with-a-distinct-modern-editorial-look-using-warm-neutrals-off-white-cream-background-charcoal-text-and-an-emerald-green-accent-avoid-blue-purple",
+      "title": "Apply a coherent visual theme for the entire site (colors, typography, spacing, and component styling) with a distinct modern editorial look using warm neutrals (off-white/cream background, charcoal text) and an emerald/green accent (avoid blue/purple).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-subtle-performance-friendly-ui-motion-similar-to-a-modern-marketing-site-hover-states-for-links-buttons-and-light-scroll-in-animations-for-section-content-no-heavy-3d-or-complex-effects",
+      "title": "Add subtle, performance-friendly UI motion similar to a modern marketing site: hover states for links/buttons and light scroll-in animations for section content (no heavy 3D or complex effects).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-use-the-generated-static-image-assets-logo-favicon-and-a-hero-visual-background-illustration-from-frontend-public-assets-generated-and-ensure-they-are-integrated-into-the-header-hero-and-browser-tab-favicon",
+      "title": "Add and use the generated static image assets (logo, favicon, and a hero visual background/illustration) from frontend/public/assets/generated, and ensure they are integrated into the header/hero and browser tab favicon.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-single-page-marketing-layout-with-an-offscript-26-microsite-information-architecture-that-includes-an-animated-intro-screen-a-landing-page-vibe-page-stay-page-master-itinerary-page-what-to-pack-page-live-gallery-page-and-live-leaderboard-page-implement-navigation-between-these-pages-client-side-and-ensure-all-pages-are-responsive-and-mobile-first",
+      "title": "Replace the current single-page marketing layout with an OFFSCRIPT’26 microsite information architecture that includes: an animated intro screen, a Landing page, Vibe page, Stay page, Master Itinerary page, What to Pack page, Live Gallery page, and Live Leaderboard page; implement navigation between these pages (client-side) and ensure all pages are responsive and mobile-first.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-offscript-26-design-system-across-the-entire-microsite-jet-black-charcoal-grey-base-electric-yellow-as-the-primary-accent-and-white-accents-use-bold-sans-serif-display-styling-for-headers-anton-league-spartan-vibe-and-a-clean-sans-serif-for-body-copy-update-buttons-to-have-rounded-edges-an-electric-yellow-hover-glow-and-subtle-shadows-replace-existing-site-title-metadata-to-offscript-26",
+      "title": "Apply the OFFSCRIPT’26 design system across the entire microsite: jet black + charcoal grey base, electric yellow as the primary accent, and white accents; use bold sans-serif display styling for headers (Anton/League Spartan vibe) and a clean sans-serif for body copy; update buttons to have rounded edges, an electric-yellow hover glow, and subtle shadows; replace existing site title/metadata to OFFSCRIPT’26.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-animated-intro-screen-that-appears-before-the-microsite-black-screen-jungle-heartbeat-audio-cue-with-user-controls-and-respecting-reduced-motion-autoplay-restrictions-glowing-animated-s-logo-and-text-offscript-26-are-you-ready-with-an-enter-the-wild-button-that-proceeds-into-the-microsite",
+      "title": "Build the animated Intro screen that appears before the microsite: black screen, jungle-heartbeat audio cue (with user controls and respecting reduced-motion/autoplay restrictions), glowing animated “S” logo, and text “OFFSCRIPT’26” + “Are You Ready?” with an “Enter The Wild” button that proceeds into the microsite.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-landing-page-hero-full-screen-with-dark-charcoal-black-background-electric-yellow-accent-styling-an-s-logo-animation-entering-from-the-left-optional-jungle-ambience-audio-cue-user-controlled-and-the-specified-offscript-26-headline-subtext-plus-four-cta-buttons-that-navigate-to-vibe-what-to-pack-master-itinerary-and-leaderboard",
+      "title": "Implement the Landing page hero (full screen) with dark charcoal/black background, electric yellow accent styling, an “S” logo animation entering from the left, optional jungle-ambience audio cue (user-controlled), and the specified OFFSCRIPT’26 headline/subtext plus four CTA buttons that navigate to: Vibe, What to Pack, Master Itinerary, and Leaderboard.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-vibe-page-why-offscript-with-scroll-driven-animations-and-section-entry-sound-effects-falling-leaves-visual-effect-while-scrolling-footsteps-sound-while-scrolling-rate-limited-and-a-subtle-tiger-roar-when-entering-the-next-major-section-ensure-all-audio-animation-effects-respect-user-controls-and-prefers-reduced-motion",
+      "title": "Create the Vibe page (“Why OffScript?”) with scroll-driven animations and section-entry sound effects: falling leaves visual effect while scrolling, footsteps sound while scrolling (rate-limited), and a subtle tiger roar when entering the next major section; ensure all audio/animation effects respect user controls and prefers-reduced-motion.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-stay-page-our-jungle-headquarters-with-the-specified-check-in-check-out-network-bonds-dress-code-details-include-a-responsive-photo-carousel-and-implement-a-tap-to-reveal-room-buddy-interactive-button-that-reveals-a-room-buddy-assignment-client-side-and-supports-a-reset-reveal-again-action",
+      "title": "Create the Stay page (“Our Jungle Headquarters”) with the specified check-in/check-out/network/bonds/dress code details, include a responsive photo carousel, and implement a “Tap to Reveal Room Buddy” interactive button that reveals a room-buddy assignment (client-side) and supports a “reset/reveal again” action.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-master-itinerary-page-as-a-scroll-timeline-with-responsive-stacked-vertical-cards-for-day-1-through-day-4-using-the-provided-headings-and-agenda-items-include-the-specified-interactive-widgets-day-1-poll-button-who-s-already-overpacked-with-results-display-a-reaction-counter-per-day-day-2-best-roaster-live-voting-a-spotify-playlist-qr-link-section-a-simple-scoreboard-view-no-team-names-and-day-3-tap-to-predict-winner-with-confetti-on-click",
+      "title": "Create the Master Itinerary page as a scroll timeline with responsive stacked vertical cards for Day 1 through Day 4 using the provided headings and agenda items; include the specified interactive widgets: Day 1 poll button (“Who’s already overpacked?”) with results display, a reaction counter (🔥 🐯 💤) per day, Day 2 “Best Roaster” live voting, a Spotify playlist QR/link section, a simple scoreboard view (no team names), and Day 3 “Tap to Predict Winner” with confetti on click.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-what-to-pack-page-with-a-checklist-ui-toggles-for-the-provided-items-plus-a-things-you-don-t-need-section-persist-checklist-state-locally-in-the-browser-so-it-remains-checked-on-refresh",
+      "title": "Implement the What to Pack page with a checklist UI (toggles) for the provided items plus a “Things You Don’t Need” section; persist checklist state locally in the browser so it remains checked on refresh.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-live-gallery-page-with-an-upload-cta-that-links-out-to-an-external-form-google-drive-typeform-link-as-a-configurable-placeholder-a-photo-wall-populated-from-backend-stored-image-urls-and-a-meme-of-the-day-area-when-a-new-gallery-item-appears-detected-via-polling-show-a-lightweight-tiger-jump-animation-in-the-ui-no-whatsapp-integration",
+      "title": "Implement the Live Gallery page with: an upload CTA that links out to an external form (Google Drive/Typeform link as a configurable placeholder), a photo wall populated from backend-stored image URLs, and a “Meme of the Day” area; when a new gallery item appears (detected via polling), show a lightweight tiger-jump animation in the UI (no WhatsApp integration).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-live-leaderboard-page-with-black-background-neon-electric-yellow-lines-progress-bars-title-the-jungle-rankings-and-subtext-don-t-ask-how-points-are-calculated-implement-an-auto-updating-scoreboard-polling-backed-by-persisted-backend-data-and-play-a-user-controlled-music-swell-sound-when-rankings-change",
+      "title": "Implement the Live Leaderboard page with black background, neon/electric yellow lines, progress bars, title “The Jungle Rankings”, and subtext “Don’t ask how points are calculated.”; implement an auto-updating scoreboard (polling) backed by persisted backend data and play a user-controlled “music swell” sound when rankings change.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-bonus-interactive-elements-1-a-hidden-easter-egg-where-clicking-a-tiger-graphic-reveals-a-secret-message-2-an-anonymous-confession-wall-submission-form-with-submissions-persisted-via-backend-and-displayed-most-recent-first-and-3-a-countdown-timer-to-26-02-2026-local-time-visible-on-at-least-one-relevant-page-e-g-landing-or-itinerary",
+      "title": "Implement bonus interactive elements: (1) a hidden Easter egg where clicking a tiger graphic reveals a secret message, (2) an anonymous “Confession Wall” submission form with submissions persisted via backend and displayed (most recent first), and (3) a countdown timer to 26.02.2026 (local time) visible on at least one relevant page (e.g., Landing or Itinerary).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-root-level-setup-guide-for-mapping-a-custom-domain-to-the-deployed-offscript-26-microsite-including-the-exact-information-the-user-must-provide-the-domain-subdomain-they-control-and-a-checklist-for-dns-configuration-domain-verification-and-tls-https-readiness",
+      "title": "Create a root-level setup guide for mapping a custom domain to the deployed OFFSCRIPT’26 microsite, including the exact information the user must provide (the domain/subdomain they control) and a checklist for DNS configuration, domain verification, and TLS/HTTPS readiness.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-small-share-area-in-the-ui-that-displays-the-current-live-url-using-window-location-origin-with-a-one-click-copy-action-and-optionally-a-placeholder-line-for-a-future-custom-domain-once-configured",
+      "title": "Add a small “Share” area in the UI that displays the current live URL (using window.location.origin) with a one-click copy action, and optionally a placeholder line for a future custom domain once configured.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-audio-controls-so-that-pressing-the-play-button-results-in-audible-sound-not-silently-playing-while-muted-specifically-ensure-that-a-user-initiated-play-action-either-a-automatically-un-mutes-audio-if-currently-muted-or-b-clearly-indicates-that-sound-is-muted-and-requires-unmuting-so-the-user-cannot-end-up-in-a-playing-but-no-sound-state",
+      "title": "Fix the audio controls so that pressing the “Play” button results in audible sound (not silently playing while muted). Specifically, ensure that a user-initiated Play action either (a) automatically un-mutes audio if currently muted, or (b) clearly indicates that sound is muted and requires unmuting, so the user cannot end up in a “playing but no sound” state.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-harden-the-useaudio-hook-to-handle-browser-playback-restrictions-and-errors-track-and-expose-playback-errors-e-g-autoplay-user-gesture-restrictions-or-missing-audio-file-and-only-set-isplaying-true-when-audio-play-resolves-successfully-if-playback-fails-keep-isplaying-false-and-surface-an-english-user-facing-hint-e-g-sound-is-blocked-by-your-browser-tap-again-or-unmute",
+      "title": "Harden the `useAudio` hook to handle browser playback restrictions and errors: track and expose playback errors (e.g., autoplay/user-gesture restrictions or missing audio file) and only set `isPlaying=true` when `audio.play()` resolves successfully; if playback fails, keep `isPlaying=false` and surface an English user-facing hint (e.g., “Sound is blocked by your browser. Tap again or unmute.”).",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-single-consistent-sound-enabled-gating-behavior-across-all-non-control-sfx-hooks-e-g-scroll-sfx-and-intersection-sfx-so-they-never-attempt-playback-until-the-user-has-explicitly-enabled-sound-at-least-once-in-the-session-keep-respecting-prefers-reduced-motion-behavior-already-in-place",
+      "title": "Add a single, consistent “sound enabled” gating behavior across all non-control SFX hooks (e.g., scroll SFX and intersection SFX) so they never attempt playback until the user has explicitly enabled sound at least once in the session; keep respecting `prefers-reduced-motion` behavior already in place.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website matching the look/structure/content of the provided Canva preview link",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement OFFSCRIPT’26 microsite information architecture with multiple pages/sections: Intro, Landing, Vibe, Stay, Master Itinerary, What to Pack, Live Gallery, Live Leaderboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Apply OFFSCRIPT’26 design system: jet black/charcoal + electric yellow + white accents, bold sans headers (Anton/League Spartan vibe), clean sans body, yellow hover glow buttons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add animated intro screen (black screen, jungle heartbeat audio, glowing animated “S” logo, enter button)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Landing page hero with full-screen dark background, animated S logo entrance, optional jungle ambience audio, and CTA buttons to key pages/sections",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Vibe page with scroll-driven animations and sound effects (falling leaves, footsteps on scroll, subtle tiger roar on section entry)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Stay page with photo carousel and “Tap to Reveal Room Buddy” interactive button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Master Itinerary page as responsive stacked vertical timeline cards with interactive widgets (poll, reaction counter, live voting, QR link, real-time scoreboard)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "What to Pack page with checklist toggles and ‘Things You Don’t Need’ section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Live Gallery page with upload integration (Google Drive/Typeform), real-time photo wall, Meme of the Day, and upload-triggered animation concept",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Live Leaderboard page with neon yellow progress bars, auto-updating scoreboard, and ranking-change audio cue concept",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Bonus interactive features: Easter egg on tiger click, anonymous confession wall, departure countdown timer, weather widget, packing reminder/notification section, pre-trip hype form",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Extend the Motoko backend (single main actor) to support the interactive microsite data needs: storing and retrieving poll votes, reactions, “Best Roaster” votes, leaderboard entries (anonymized), gallery items (image URLs + timestamps), and confession wall entries; expose stable query/update methods suitable for React Query usage and ensure basic input validation (non-empty text, reasonable length limits).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Set up and provide a custom domain URL for the OFFSCRIPT’26 microsite (domain mapping + DNS/configuration)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Verify and standardize audio asset availability/paths for all sound effects used by the microsite (`/assets/jungle-ambience.mp3`, `/assets/music-swell.mp3`, `/assets/footsteps.mp3`, `/assets/tiger-roar.mp3`). If any file is missing or not served, add it to the correct public assets location and ensure the frontend references valid paths.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "OFFSCRIPT’26 Microsite",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-audio-controls-so-that-pressing-the-play-button-results-in-audible-sound-not-silently-playing-while-muted-specifically-ensure-that-a-user-initiated-play-action-either-a-automatically-un-mutes-audio-if-currently-muted-or-b-clearly-indicates-that-sound-is-muted-and-requires-unmuting-so-the-user-cannot-end-up-in-a-playing-but-no-sound-state",
+      "featureTitle": "Fix the audio controls so that pressing the “Play” button results in audible sound (not silently playing while muted). Specifically, ensure that a user-initiated Play action either (a) automatically un-mutes audio if currently muted, or (b) clearly indicates that sound is muted and requires unmuting, so the user cannot end up in a “playing but no sound” state.",
+      "files": [
+        "frontend/src/components/offscript/AudioControls.tsx",
+        "frontend/src/hooks/useAudio.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-harden-the-useaudio-hook-to-handle-browser-playback-restrictions-and-errors-track-and-expose-playback-errors-e-g-autoplay-user-gesture-restrictions-or-missing-audio-file-and-only-set-isplaying-true-when-audio-play-resolves-successfully-if-playback-fails-keep-isplaying-false-and-surface-an-english-user-facing-hint-e-g-sound-is-blocked-by-your-browser-tap-again-or-unmute",
+      "featureTitle": "Harden the `useAudio` hook to handle browser playback restrictions and errors: track and expose playback errors (e.g., autoplay/user-gesture restrictions or missing audio file) and only set `isPlaying=true` when `audio.play()` resolves successfully; if playback fails, keep `isPlaying=false` and surface an English user-facing hint (e.g., “Sound is blocked by your browser. Tap again or unmute.”).",
+      "files": [
+        "frontend/src/components/offscript/AudioControls.tsx",
+        "frontend/src/hooks/useAudio.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-single-consistent-sound-enabled-gating-behavior-across-all-non-control-sfx-hooks-e-g-scroll-sfx-and-intersection-sfx-so-they-never-attempt-playback-until-the-user-has-explicitly-enabled-sound-at-least-once-in-the-session-keep-respecting-prefers-reduced-motion-behavior-already-in-place",
+      "featureTitle": "Add a single, consistent “sound enabled” gating behavior across all non-control SFX hooks (e.g., scroll SFX and intersection SFX) so they never attempt playback until the user has explicitly enabled sound at least once in the session; keep respecting `prefers-reduced-motion` behavior already in place.",
+      "files": [
+        "frontend/src/components/offscript/AudioControls.tsx",
+        "frontend/src/hooks/useAudio.ts",
+        "frontend/src/hooks/useIntersectionSfx.ts",
+        "frontend/src/hooks/useScrollSfx.ts",
+        "frontend/src/hooks/useSoundEnabled.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
